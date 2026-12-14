@@ -13,28 +13,7 @@ body {
   line-height: 1.6;
 }
 
-// Requisito WCAG obligatorio: foco visible claro por teclado
 :focus-visible {
   outline: 3px solid $color-secondary-burgundy;
   outline-offset: 3px;
-}
-
-@use '../../../styles/variables' as *;
-
-.catalog {
-  display: grid;
-  grid-template-columns: 1fr; // Base móvil
-  gap: $spacing-md;
-
-  @media (min-width: $bp-mobile) {
-    padding: $spacing-sm;
-  }
-
-  @media (min-width: $bp-tablet) {
-    grid-template-columns: repeat(2, 1fr); // Tablet 768px
-  }
-
-  @media (min-width: $bp-desktop) {
-    grid-template-columns: repeat(3, 1fr); // Escritorio 1440px
-  }
 }
