@@ -1,0 +1,60 @@
+@use '../../../styles/variables' as *;
+
+.footer {
+  background-color: $color-dark;
+  color: $color-leather-light;
+  border-top: 3px solid $color-accent-leather;
+  padding: $spacing-lg $spacing-sm;
+  margin-top: $spacing-xl;
+
+  &__container {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: $spacing-md;
+
+    @media (min-width: $bp-tablet) {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  &__brand {
+    font-family: $font-heading;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $color-white;
+  }
+
+  &__text {
+    font-size: 0.85rem;
+    color: $color-chrome;
+  }
+
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $spacing-sm;
+  }
+
+  &__link {
+    color: $color-chrome;
+    text-decoration: none;
+    font-size: 0.9rem;
+
+    &:hover {
+      color: $color-white;
+      text-decoration: underline;
+    }
+  }
+
+  &__copy {
+    font-size: 0.8rem;
+    color: $color-chrome;
+  }
+}

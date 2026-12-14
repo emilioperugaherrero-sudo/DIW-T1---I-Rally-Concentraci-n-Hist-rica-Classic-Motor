@@ -1,1 +1,41 @@
-<p>vehicle-card works!</p>
+<article class="vehicle-card" [class.vehicle-card--featured]="vehiculo().destacado">
+  <div class="vehicle-card__media">
+    <span class="vehicle-card__dorsal">#{{ vehiculo().dorsal }}</span>
+    <img
+      class="vehicle-card__image"
+      [src]="vehiculo().imagen"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="vehicle-card__body">
+    <span class="vehicle-card__category">{{ vehiculo().categoria }}</span>
+    <h3 class="vehicle-card__title">{{ vehiculo().marca }} {{ vehiculo().modelo }}</h3>
+    <p class="vehicle-card__description">{{ vehiculo().descripcion }}</p>
+
+    <ul class="vehicle-card__specs">
+      <li class="vehicle-card__spec-item">
+        <strong>Año:</strong> {{ vehiculo().anio }}
+      </li>
+      <li class="vehicle-card__spec-item">
+        <strong>Potencia:</strong> {{ vehiculo().potencia }}
+      </li>
+    </ul>
+
+    <button
+      type="button"
+      class="vehicle-card__button"
+      (click)="alternarFicha()"
+      [attr.aria-expanded]="mostrarFicha()"
+    >
+      {{ mostrarFicha() ? 'Ocultar ficha técnica' : 'Ver ficha técnica e historial' }}
+    </button>
+
+    @if (mostrarFicha()) {
+      <div class="vehicle-card__details">
+        <p class="vehicle-card__motor"><strong>Motor:</strong> {{ vehiculo().motor }}</p>
+        <p class="vehicle-card__history"><strong>Historial:</strong> {{ vehiculo().historial }}</p>
+      </div>
+    }
+  </div>
+</article>
