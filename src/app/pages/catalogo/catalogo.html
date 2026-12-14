@@ -1,1 +1,56 @@
-<p>catalogo works!</p>
+<section class="catalog" aria-labelledby="catalog-heading">
+  <div class="catalog__container">
+    <header class="catalog__header">
+      <h1 id="catalog-heading" class="catalog__title">Catálogo Oficial de Vehículos</h1>
+      <p class="catalog__subtitle">
+        Explora los automóviles históricos inscritos y despliega su ficha técnica de regularidad.
+      </p>
+    </header>
+
+    <div class="catalog__controls" role="search">
+      <div class="catalog__search-box">
+        <label for="buscador-vehiculos" class="catalog__label">Buscar por marca, modelo o año:</label>
+        <input
+          id="buscador-vehiculos"
+          type="search"
+          class="catalog__input"
+          placeholder="Ej. Jaguar, 1961, Fulvia..."
+          [value]="busqueda()"
+          (input)="actualizarBusqueda($event)"
+        />
+      </div>
+
+      <div class="catalog__filters" role="group" aria-label="Filtrar por categoría">
+        @for (cat of categorias(); track cat) {
+          <button
+            type="button"
+            class="catalog__filter-btn"
+            [class.catalog__filter-btn--active]="categoriaActiva() === cat"
+            (click)="seleccionarCategoria(cat)"
+          >
+            {{ cat }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <p class="catalog__counter">
+      Mostrando <strong>{{ vehiculosFiltrados().length }}</strong> de {{ vehiculos().length }} vehículos inscritos
+    </p>
+
+    @if (vehiculosFiltrados().length > 0) {
+      <div class="catalog__grid">
+        @for (coche of vehiculosFiltrados(); track coche.id) {
+          <app-vehicle-card [vehiculo]="coche"></app-vehicle-card>
+        }
+      </div>
+    } @else {
+      <div class="catalog__empty">
+        <p class="catalog__empty-text">No se han encontrado vehículos que coincidan con tu búsqueda.</p>
+        <button type="button" class="catalog__reset-btn" (click)="limpiarFiltros()">
+          Restablecer filtros
+        </button>
+      </div>
+    }
+  </div>
+</section>

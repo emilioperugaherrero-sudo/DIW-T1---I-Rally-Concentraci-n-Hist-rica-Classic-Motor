@@ -1,1 +1,54 @@
-<p>home works!</p>
+<section class="hero">
+  <div class="hero__container">
+    <span class="hero__badge">Edición Inaugural · Regularidad Histórica FIVA</span>
+    <h1 class="hero__title">I Rally & Concentración Histórica Classic Motor</h1>
+    <p class="hero__subtitle">
+      Elegancia mecánica, precisión cronométrica y pasión por los automóviles de época en una jornada inolvidable por tramos clásicos de montaña.
+    </p>
+    <div class="hero__actions">
+      <a routerLink="/inscripcion" class="hero__btn hero__btn--primary">Inscribir Vehículo</a>
+      <a routerLink="/catalogo" class="hero__btn hero__btn--secondary">Ver Catálogo Oficial</a>
+    </div>
+  </div>
+</section>
+
+<section class="featured" aria-labelledby="featured-heading">
+  <div class="featured__container">
+    <div class="featured__header">
+      <h2 id="featured-heading" class="featured__title">Vehículos Destacados</h2>
+      <p class="featured__lead">Joyas confirmadas en el parque cerrado de esta primera edición.</p>
+    </div>
+
+    <div class="featured__grid">
+      @for (coche of destacados(); track coche.id) {
+        <app-vehicle-card [vehiculo]="coche"></app-vehicle-card>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="location" aria-labelledby="location-heading">
+  <div class="location__container">
+    <div class="location__info">
+      <h2 id="location-heading" class="location__title">Localización y Punto de Encuentro</h2>
+      <p class="location__description">
+        La recepción de participantes, verificaciones técnicas y parque cerrado tendrán lugar en la explanada histórica de San Lorenzo de El Escorial.
+      </p>
+      <ul class="location__list">
+        <li class="location__item"><strong>Lugar:</strong> Paseo de la Lonja, San Lorenzo de El Escorial (Madrid)</li>
+        <li class="location__item"><strong>Fecha:</strong> Sábado, 20 de Diciembre de 2026</li>
+        <li class="location__item"><strong>Apertura Parque Cerrado:</strong> 08:30 h (Puntualidad estricta)</li>
+        <li class="location__item"><strong>Coordenadas GPS:</strong> 40°35'21"N 4°08'52"W</li>
+      </ul>
+    </div>
+
+    <div class="location__map-wrapper">
+      <iframe
+        class="location__map"
+        title="Mapa interactivo del punto de encuentro en San Lorenzo de El Escorial"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=-4.1600%2C40.5820%2C-4.1350%2C40.5960&amp;layer=mapnik&amp;marker=40.5891%2C-4.1477"
+        loading="lazy"
+      ></iframe>
+    </div>
+  </div>
+</section>
