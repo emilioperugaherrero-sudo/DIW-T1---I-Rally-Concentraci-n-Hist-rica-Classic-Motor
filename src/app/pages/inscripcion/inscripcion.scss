@@ -1,0 +1,159 @@
+@use '../../../styles/variables' as *;
+
+.registration {
+  padding: $spacing-lg $spacing-sm;
+
+  &__container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: 2.2rem;
+    color: $color-primary-green;
+  }
+
+  &__subtitle {
+    color: #4a4d50;
+  }
+
+  &__confirmation {
+    background-color: $color-white;
+    border: 2px solid $color-primary-green;
+    border-radius: 6px;
+    padding: $spacing-lg;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  &__confirmation-title {
+    font-family: $font-heading;
+    color: $color-primary-green;
+  }
+
+  &__btn {
+    padding: 0.7rem 1.4rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--primary {
+      background-color: $color-secondary-burgundy;
+      color: $color-white;
+    }
+  }
+}
+
+.form {
+  background-color: $color-white;
+  border: 1px solid $color-chrome;
+  border-radius: 6px;
+  padding: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-lg;
+
+  @media (min-width: $bp-tablet) {
+    padding: $spacing-lg;
+  }
+
+  &__fieldset {
+    border: 1px solid $color-chrome;
+    border-radius: 4px;
+    padding: $spacing-md;
+  }
+
+  &__legend {
+    font-family: $font-heading;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: $color-accent-leather;
+    padding: 0 $spacing-xs;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  &__label {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  &__input,
+  &__select {
+    padding: 0.65rem 0.8rem;
+    border: 1px solid $color-chrome;
+    border-radius: 4px;
+    font-family: $font-body;
+    font-size: 0.95rem;
+    background-color: $color-leather-light;
+
+    &--error {
+      border-color: $color-secondary-burgundy;
+      background-color: #fff5f7;
+    }
+  }
+
+  &__error {
+    color: $color-secondary-burgundy;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  &__check-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $spacing-xs;
+  }
+
+  &__checkbox {
+    margin-top: 0.25rem;
+    width: 18px;
+    height: 18px;
+  }
+
+  &__check-label {
+    flex: 1;
+    font-size: 0.9rem;
+  }
+
+  &__submit {
+    align-self: flex-start;
+    padding: 0.85rem 1.8rem;
+    background-color: $color-primary-green;
+    color: $color-white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $color-secondary-burgundy;
+    }
+  }
+}

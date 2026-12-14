@@ -1,1 +1,59 @@
-<p>guia-estilo works!</p>
+<section class="guide" aria-labelledby="guide-heading">
+  <div class="guide__container">
+    <header class="guide__header">
+      <h1 id="guide-heading" class="guide__title">Guía de Estilo Interactiva</h1>
+      <p class="guide__subtitle">
+        Tokens de diseño, paleta cromática, tipografía, estados de botón y componentes base en vivo.
+      </p>
+    </header>
+
+    <section class="guide__section" aria-labelledby="colors-heading">
+      <h2 id="colors-heading" class="guide__section-title">1. Paleta Cromática</h2>
+      <div class="guide__colors-grid">
+        @for (color of colores(); track color.variable) {
+          <article class="swatch">
+            <div class="swatch__preview" [style.background-color]="color.hex"></div>
+            <div class="swatch__info">
+              <h3 class="swatch__name">{{ color.nombre }}</h3>
+              <p class="swatch__code">{{ color.variable }} · {{ color.hex }}</p>
+              <p class="swatch__usage">{{ color.uso }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="guide__section" aria-labelledby="typo-heading">
+      <h2 id="typo-heading" class="guide__section-title">2. Jerarquía Tipográfica</h2>
+      <div class="guide__typo-box">
+        <p class="typo-sample typo-sample--h1">Encabezado H1 — Classic Motor Rally</p>
+        <p class="typo-sample typo-sample--h2">Encabezado H2 — Tramos de Regularidad</p>
+        <p class="typo-sample typo-sample--h3">Encabezado H3 — Verificación Técnica</p>
+        <p class="typo-sample typo-sample--body">
+          Cuerpo de texto estándar: Maquetación sobria y legible concebida para consultar cronogramas, reglamentos e historiales de vehículos.
+        </p>
+        <p class="typo-sample typo-sample--tech">
+          Tipografía técnica monoespaciada: MEDIA IMPUESTA 48.50 KM/H · DORSAL #07 · FIVA 1963
+        </p>
+      </div>
+    </section>
+
+    <section class="guide__section" aria-labelledby="buttons-heading">
+      <h2 id="buttons-heading" class="guide__section-title">3. Botones y Estados</h2>
+      <div class="guide__buttons-row">
+        <button type="button" class="btn btn--primary">Primario Normal</button>
+        <button type="button" class="btn btn--primary btn--hover-sim">Primario Hover</button>
+        <button type="button" class="btn btn--secondary">Secundario Burdeos</button>
+        <button type="button" class="btn btn--outline">Contorno Cromo</button>
+        <button type="button" class="btn btn--primary" disabled>Deshabilitado</button>
+      </div>
+    </section>
+
+    <section class="guide__section" aria-labelledby="components-heading">
+      <h2 id="components-heading" class="guide__section-title">4. Componente Base en Vivo</h2>
+      <div class="guide__component-preview">
+        <app-vehicle-card [vehiculo]="vehiculoEjemplo()"></app-vehicle-card>
+      </div>
+    </section>
+  </div>
+</section>

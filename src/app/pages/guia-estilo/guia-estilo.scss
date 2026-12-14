@@ -1,0 +1,177 @@
+@use '../../../styles/variables' as *;
+
+.guide {
+  padding: $spacing-lg $spacing-sm;
+
+  &__container {
+    max-width: 1320px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xl;
+  }
+
+  &__header {
+    text-align: center;
+  }
+
+  &__title {
+    font-family: $font-heading;
+    font-size: 2.2rem;
+    color: $color-primary-green;
+  }
+
+  &__subtitle {
+    color: #4a4d50;
+  }
+
+  &__section-title {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    color: $color-primary-green;
+    margin-bottom: $spacing-md;
+    padding-bottom: $spacing-xs;
+    border-bottom: 2px solid $color-chrome;
+  }
+
+  &__colors-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+
+    @media (min-width: $bp-tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $bp-desktop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__typo-box {
+    background-color: $color-white;
+    border: 1px solid $color-chrome;
+    border-radius: 6px;
+    padding: $spacing-md;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+  }
+
+  &__buttons-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-md;
+    align-items: center;
+    background-color: $color-white;
+    border: 1px solid $color-chrome;
+    border-radius: 6px;
+    padding: $spacing-md;
+  }
+
+  &__component-preview {
+    max-width: 400px;
+  }
+}
+
+.swatch {
+  background-color: $color-white;
+  border: 1px solid $color-chrome;
+  border-radius: 6px;
+  overflow: hidden;
+
+  &__preview {
+    height: 90px;
+    border-bottom: 1px solid $color-chrome;
+  }
+
+  &__info {
+    padding: $spacing-sm;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  &__name {
+    font-family: $font-heading;
+    font-size: 1.1rem;
+  }
+
+  &__code {
+    font-family: $font-tech;
+    font-size: 0.8rem;
+    color: $color-secondary-burgundy;
+  }
+
+  &__usage {
+    font-size: 0.85rem;
+    color: #4a4d50;
+  }
+}
+
+.typo-sample {
+  &--h1 {
+    font-family: $font-heading;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  &--h2 {
+    font-family: $font-heading;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  &--h3 {
+    font-family: $font-heading;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  &--body {
+    font-family: $font-body;
+    font-size: 1rem;
+  }
+
+  &--tech {
+    font-family: $font-tech;
+    font-size: 0.9rem;
+    background-color: $color-leather-light;
+    padding: $spacing-xs;
+    border-radius: 4px;
+  }
+}
+
+.btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 2px solid transparent;
+
+  &--primary {
+    background-color: $color-primary-green;
+    color: $color-white;
+
+    &:hover:not(:disabled),
+    &.btn--hover-sim {
+      background-color: $color-secondary-burgundy;
+    }
+  }
+
+  &--secondary {
+    background-color: $color-secondary-burgundy;
+    color: $color-white;
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: $color-dark;
+    border-color: $color-accent-leather;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}

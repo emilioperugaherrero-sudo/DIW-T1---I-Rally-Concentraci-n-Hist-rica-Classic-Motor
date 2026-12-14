@@ -1,1 +1,168 @@
-<p>inscripcion works!</p>
+<section class="registration" aria-labelledby="registration-heading">
+  <div class="registration__container">
+    <header class="registration__header">
+      <h1 id="registration-heading" class="registration__title">Inscripción de Participantes y Vehículos</h1>
+      <p class="registration__subtitle">
+        Completa los datos del piloto y del automóvil clásico (vehículos fabricados hasta 1996).
+      </p>
+    </header>
+
+    @if (enviado()) {
+      <div class="registration__confirmation" role="status">
+        <h2 class="registration__confirmation-title">Solicitud de inscripción registrada</h2>
+        <p class="registration__confirmation-text">
+          Gracias, <strong>{{ formulario.value.nombrePiloto }}</strong>. Hemos recibido los datos de tu
+          <strong>{{ formulario.value.marca }} {{ formulario.value.modelo }} ({{ formulario.value.anio }})</strong>.
+          La secretaría del Classic Motor Club revisará la documentación técnica.
+        </p>
+        <button type="button" class="registration__btn registration__btn--primary" (click)="nuevaInscripcion()">
+          Registrar otro vehículo
+        </button>
+      </div>
+    } @else {
+      <form class="form" [formGroup]="formulario" (ngSubmit)="onSubmit()" novalidate>
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Datos del Participante</legend>
+
+          <div class="form__grid">
+            <div class="form__group">
+              <label for="nombrePiloto" class="form__label">Nombre y apellidos *</label>
+              <input
+                id="nombrePiloto"
+                type="text"
+                class="form__input"
+                [class.form__input--error]="campoInvalido('nombrePiloto')"
+                formControlName="nombrePiloto"
+                placeholder="Ej. Carlos Mendoza"
+              />
+              @if (campoInvalido('nombrePiloto')) {
+                <span class="form__error">Introduce un nombre válido (mínimo 3 caracteres).</span>
+              }
+            </div>
+
+            <div class="form__group">
+              <label for="email" class="form__label">Correo electrónico *</label>
+              <input
+                id="email"
+                type="email"
+                class="form__input"
+                [class.form__input--error]="campoInvalido('email')"
+                formControlName="email"
+                placeholder="piloto@ejemplo.com"
+              />
+              @if (campoInvalido('email')) {
+                <span class="form__error">Introduce un correo electrónico válido.</span>
+              }
+            </div>
+
+            <div class="form__group">
+              <label for="telefono" class="form__label">Teléfono de contacto *</label>
+              <input
+                id="telefono"
+                type="tel"
+                class="form__input"
+                [class.form__input--error]="campoInvalido('telefono')"
+                formControlName="telefono"
+                placeholder="600 123 456"
+              />
+              @if (campoInvalido('telefono')) {
+                <span class="form__error">Introduce un teléfono válido (mínimo 9 dígitos).</span>
+              }
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form__fieldset">
+          <legend class="form__legend">Datos del Vehículo Clásico</legend>
+
+          <div class="form__grid">
+            <div class="form__group">
+              <label for="marca" class="form__label">Marca *</label>
+              <input
+                id="marca"
+                type="text"
+                class="form__input"
+                [class.form__input--error]="campoInvalido('marca')"
+                formControlName="marca"
+                placeholder="Ej. Triumph, MG, BMW..."
+              />
+              @if (campoInvalido('marca')) {
+                <span class="form__error">La marca es obligatoria.</span>
+              }
+            </div>
+
+            <div class="form__group">
+              <label for="modelo" class="form__label">Modelo *</label>
+              <input
+                id="modelo"
+                type="text"
+                class="form__input"
+                [class.form__input--error]="campoInvalido('modelo')"
+                formControlName="modelo"
+                placeholder="Ej. TR6, MGB GT..."
+              />
+              @if (campoInvalido('modelo')) {
+                <span class="form__error">El modelo es obligatorio.</span>
+              }
+            </div>
+
+            <div class="form__group">
+              <label for="anio" class="form__label">Año de fabricación (máx. 1996) *</label>
+              <input
+                id="anio"
+                type="number"
+                class="form__input"
+                [class.form__input--error]="campoInvalido('anio')"
+                formControlName="anio"
+              />
+              @if (campoInvalido('anio')) {
+                <span class="form__error">El año debe estar entre 1900 y 1996.</span>
+              }
+            </div>
+
+            <div class="form__group">
+              <label for="matricula" class="form__label">Matrícula *</label>
+              <input
+                id="matricula"
+                type="text"
+                class="form__input"
+                [class.form__input--error]="campoInvalido('matricula')"
+                formControlName="matricula"
+                placeholder="M-1234-AB"
+              />
+              @if (campoInvalido('matricula')) {
+                <span class="form__error">Introduce la matrícula del vehículo.</span>
+              }
+            </div>
+
+            <div class="form__group">
+              <label for="categoria" class="form__label">Categoría *</label>
+              <select id="categoria" class="form__select" formControlName="categoria">
+                <option value="Gran Turismo">Gran Turismo</option>
+                <option value="Sport Clásico">Sport Clásico</option>
+                <option value="Rally Histórico">Rally Histórico</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form__check-row">
+          <input
+            id="aceptaReglamento"
+            type="checkbox"
+            class="form__checkbox"
+            formControlName="aceptaReglamento"
+          />
+          <label for="aceptaReglamento" class="form__check-label">
+            Declaro que el vehículo cuenta con ITV al día, seguro vigente y acepto el reglamento de regularidad histórica. *
+          </label>
+          @if (campoInvalido('aceptaReglamento')) {
+            <span class="form__error">Debes aceptar el reglamento para continuar.</span>
+          }
+        </div>
+
+        <button type="submit" class="form__submit">Enviar Solicitud de Inscripción</button>
+      </form>
+    }
+  </div>
+</section>

@@ -4,7 +4,7 @@ export interface Vehiculo {
   marca: string;
   modelo: string;
   anio: number;
-  categoria: 'Gran Turismo' | 'Sport Clasico' | 'Rally Historico';
+  categoria: 'Gran Turismo' | 'Sport Clásico' | 'Rally Histórico';
   potencia: string;
   motor: string;
   descripcion: string;

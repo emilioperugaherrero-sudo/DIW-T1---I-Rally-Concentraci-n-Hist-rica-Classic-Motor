@@ -1,1 +1,52 @@
-<p>itinerario works!</p>
+<section class="schedule" aria-labelledby="schedule-heading">
+  <div class="schedule__container">
+    <header class="schedule__header">
+      <h1 id="schedule-heading" class="schedule__title">Itinerario y Programa Oficial</h1>
+      <p class="schedule__subtitle">
+        Cronograma horario y etapas previstas para la jornada de regularidad histórica.
+      </p>
+    </header>
+
+    <div class="schedule__content">
+      <div class="schedule__timeline">
+        <h2 class="schedule__section-title">Cronograma de la Jornada</h2>
+        <ol class="schedule__list">
+          @for (item of programa(); track item.hora) {
+            <li class="schedule__item">
+              <article class="schedule-card">
+                <span class="schedule-card__time">{{ item.hora }}</span>
+                <h3 class="schedule-card__title">{{ item.titulo }}</h3>
+                <p class="schedule-card__place"><strong>Ubicación:</strong> {{ item.lugar }}</p>
+                <p class="schedule-card__desc">{{ item.descripcion }}</p>
+                @if (item.tramo) {
+                  <span class="schedule-card__stage">{{ item.tramo }}</span>
+                }
+              </article>
+            </li>
+          }
+        </ol>
+      </div>
+
+      <aside class="schedule__route-box" aria-labelledby="route-heading">
+        <h2 id="route-heading" class="schedule__section-title">Mapa de Etapas de la Ruta</h2>
+        <p class="schedule__route-desc">
+          Recorrido circular de 112 km diseñado para conservar la mecánica de vehículos clásicos con tramos cronometrados a velocidad media controlada.
+        </p>
+
+        <div class="schedule__map-frame">
+          <iframe
+            class="schedule__map"
+            title="Mapa de la ruta por la sierra de Madrid"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-4.2900%2C40.5300%2C-4.1000%2C40.6200&amp;layer=mapnik"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <ul class="schedule__stages-summary">
+          <li class="schedule__stage-item"><strong>Etapa 1:</strong> El Escorial → Zarzalejo → Robledo (68 km)</li>
+          <li class="schedule__stage-item"><strong>Etapa 2:</strong> Robledo → Fresnedillas → Meta (44 km)</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
