@@ -1,0 +1,25 @@
+// Paleta Cromática (Classic Motor)
+$color-primary-green: #004225;    // British Racing Green
+$color-secondary-burgundy: #6b1d2f; // Burdeos clásico
+$color-accent-leather: #8b5a2b;   // Cuero envejecido
+$color-leather-light: #f4efe6;    // Crema / Fondo papel técnico
+$color-chrome: #d8dce0;           // Elementos cromados / Bordes
+$color-dark: #1c1e1f;             // Texto principal
+$color-white: #ffffff;
+
+// Tipografías
+$font-heading: 'Playfair Display', Georgia, serif;
+$font-body: 'Inter', sans-serif;
+$font-tech: 'Courier New', monospace; // Para fichas técnicas y tiempos
+
+// Espaciados
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2.5rem;
+$spacing-xl: 4rem;
+
+// Breakpoints Obligatorios (Mobile-First)
+$bp-mobile: 375px;
+$bp-tablet: 768px;
+$bp-desktop: 1440px;

@@ -1,1 +1,40 @@
-/* You can add global styles to this file, and also import other style files */
+@use 'styles/variables' as *;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-body;
+  background-color: $color-leather-light;
+  color: $color-dark;
+  line-height: 1.6;
+}
+
+// Requisito WCAG obligatorio: foco visible claro por teclado
+:focus-visible {
+  outline: 3px solid $color-secondary-burgundy;
+  outline-offset: 3px;
+}
+
+@use '../../../styles/variables' as *;
+
+.catalog {
+  display: grid;
+  grid-template-columns: 1fr; // Base móvil
+  gap: $spacing-md;
+
+  @media (min-width: $bp-mobile) {
+    padding: $spacing-sm;
+  }
+
+  @media (min-width: $bp-tablet) {
+    grid-template-columns: repeat(2, 1fr); // Tablet 768px
+  }
+
+  @media (min-width: $bp-desktop) {
+    grid-template-columns: repeat(3, 1fr); // Escritorio 1440px
+  }
+}
